@@ -149,7 +149,7 @@ class Logger {
         const log = document.getElementById("log");
         const linea = document.createElement("div");
         linea.className = 'log-entry';
-        linea.innerHTML = `📝 <span style="font-weight:500;">[${new Date().toLocaleString()}]</span> ${evento}`;
+        linea.innerHTML = `<span style="font-weight:500;">[${new Date().toLocaleString()}]</span> ${evento}`;
         log.appendChild(linea);
         log.scrollTop = log.scrollHeight;
     }
@@ -184,7 +184,7 @@ function login() {
         celador = UsuarioFactory.crearUsuario("Celador", user, pass);
         document.getElementById("login-section").classList.add("hidden");
         document.getElementById("celador-section").classList.remove("hidden");
-        Logger.registrar("✅ Celador inició sesión");
+        Logger.registrar(" Celador inició sesión");
     } else {
         showFeedback("login-feedback", "Credenciales incorrectas.");
     }
@@ -205,8 +205,8 @@ async function verificarAcceso() {
         
         const autorizado = data.autorizado;
         const message = autorizado 
-            ? `🚗 Acceso <strong>AUTORIZADO</strong> para placa ${placaReconocida}` 
-            : `❌ Acceso <strong>DENEGADO</strong> para placa ${placaReconocida}`;
+            ? `Acceso <strong>AUTORIZADO</strong> para placa ${placaReconocida}` 
+            : ` Acceso <strong>DENEGADO</strong> para placa ${placaReconocida}`;
         
         bus.publish("acceso", message);
         placaInput.value = "";
@@ -226,7 +226,7 @@ function logout() {
     document.getElementById("usuario").value = "";
     document.getElementById("contrasena").value = "";
     celador = null;
-    Logger.registrar("⛔ Celador cerró sesión");
+    Logger.registrar(" Celador cerró sesión");
 }
 
 </script>

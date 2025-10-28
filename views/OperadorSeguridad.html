@@ -182,7 +182,7 @@ function login() {
     document.getElementById("login-section").classList.add("hidden");
     document.getElementById("operador-section").classList.remove("hidden");
     iniciarCamara();
-    Logger.mostrar("✅ <strong>Operador inició sesión</strong>");
+    Logger.mostrar("<strong>Operador inició sesión</strong>");
   } else { showFeedback("login-feedback", "Credenciales incorrectas."); }
 }
 function logout() {
@@ -193,7 +193,7 @@ function logout() {
   operador = null;
   const video = document.getElementById("video");
   if (video.srcObject) { video.srcObject.getTracks().forEach(track => track.stop()); }
-  Logger.mostrar("⛔ <strong>Operador cerró sesión</strong>");
+  Logger.mostrar(" <strong>Operador cerró sesión</strong>");
 }
 function iniciarCamara() {
   const video = document.getElementById("video");
@@ -204,7 +204,7 @@ function iniciarCamara() {
   }
 }
 function generarAlerta() {
-  bus.publish("alerta", "🚨 <strong>Alerta generada por el operador de seguridad</strong>");
+  bus.publish("alerta", " <strong>Alerta generada por el operador de seguridad</strong>");
 }
 </script>
 
